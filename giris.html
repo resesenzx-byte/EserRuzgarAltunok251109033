@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Kurs Akademi | Giriş Yap</title>
+    <!-- Fontawesome İkon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="e-stil.css">
+</head>
+<body id="e-ana-govde">
+
+    <!-- Navigasyon Menüsü-->
+    <nav id="e-ust-menu">
+        <ul>
+            <li><a href="anasayfa.html">Anasayfa</a></li>
+            <li><a href="kurslar.html">Kurslarımız</a></li>
+            <li><a href="giris.html">Giriş Yap / Kayıt Ol</a></li>
+        </ul>
+    </nav>
+
+    <div id="e-giris-cerceve">
+        <h2 class="e-baslik">Kullanıcı Girişi</h2>
+        <form action="/api/21040001/giris" method="POST">>
+            
+            <div class="e-form-grup">
+                <label><i class="fa-solid fa-envelope"></i> E-Posta:</label>
+                <input type="email" id="e-eposta-girdi" name="eposta" required placeholder="E-postanızı giriniz">
+            </div>
+
+            <div class="e-form-grup">
+                <label><i class="fa-solid fa-lock"></i> Şifre:</label>
+                <input type="password" id="e-sifre-girdi" name="sifre" required placeholder="Şifrenizi giriniz">
+            </div>
+
+            <button type="submit" id="e-giris-buton">Sisteme Gir</button>
+        </form>
+        <p class="e-alt-yazi">Henüz üye değil misiniz? <a href="kayit.html">Hemen Kaydolun</a></p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+#e-ana-govde {
+    background-color: #faf6ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+#e-ust-menu {
+    background-color: #2c1a3e;
+    padding: 15px;
+    text-align: center;
+}
+
+#e-ust-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#e-ust-menu ul li {
+    display: inline;
+    margin: 0 20px;
+}
+
+#e-ust-menu ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Giriş kutusu sayfada ortalansın ve etrafı gölgeli dursun diye */
+#e-giris-cerceve {
+    width: 350px;
+    background-color: #ffffff;
+    margin: 100px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(128,0,128,0.15);
+}
+
+.e-baslik {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.e-form-grup {
+    margin-bottom: 15px;
+}
+
+.e-form-grup label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.e-form-grup input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#e-giris-buton {
+    width: 100%;
+    padding: 12px;
+    background-color: #800080;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+#e-giris-buton:hover {
+    background-color: #5e005e;
+}
+
+.e-alt-yazi {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+#e-ana-govde {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #faf6ff;
+}
+
+#e-ust-gezinti-cubugu {
+    background-color: #2c1a3e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+}
+
+#e-liste-menusu {
+    list-style: none;
+    display: flex;
+    margin: 0;
+}
+
+#e-liste-menusu li {
+    margin-left: 25px;
+}
+
+#e-liste-menusu li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#e-kapak-alani {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+#e-ana-gorsel {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(50%);
+}
+
+/* Hocam position absolute ve z-index ile yazıyı görselin üstüne bindirdim */
+#e-karsilama-metni {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 10;
+    width: 80%;
+}
+
+#e-ana-baslik {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+#e-aksiyon-butonu {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #800080;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#e-aksiyon-butonu:hover {
+    background-color: #5e005e;
+}
+
+#e-ozellikler-kutusu {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px;
+    text-align: center;
+}
+
+.e-tekil-kart {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 25%;
+    box-shadow: 0 4px 8px rgba(128,0,128,0.1);
+}
+
+.e-tekil-kart i {
+    color: #800080;
+    margin-bottom: 15px;
+}
+
+.e-ortali-baslik {
+    text-align: center;
+    margin-top: 40px;
+    color: #2c1a3e;
+}
+
+#e-kurs-baslik-alani {
+    text-align: center;
+    padding: 50px 20px 20px 20px;
+}
+
+#e-kurslar-alani {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px;
+}
+
+.e-kurs-kart {
+    width: 250px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(128,0,128,0.1);
+    transition: 0.3s;
+}
+
+/* Hover'da kart hafifçe yukarı kalksın diye transform ekledim */
+.e-kurs-kart:hover {
+    transform: translateY(-5px);
+}
+
+.e-kurs-buton {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #800080;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.e-kurs-buton:hover {
+    background-color: #5e005e;
+}
+.e-admin-konteyner {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(128,0,128,0.1);
+}
+.e-admin-baslik {
+    color: #2c1a3e;
+    border-bottom: 2px solid #800080;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.e-form-satir {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.e-form-satir input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+.e-admin-buton {
+    padding: 12px 25px;
+    background-color: #800080;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.e-admin-buton:hover {
+    background-color: #5e005e;
+}
+.e-sil-buton {
+    background-color: #d9534f;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+.e-sil-buton:hover {
+    background-color: #c9302c;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+th {
+    background-color: #6a0dad;
+    color: white;
+}
+tr:nth-child(even) {
+    background-color: #faf6ff;
+}

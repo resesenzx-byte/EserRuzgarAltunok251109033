@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli | E-Kurs Akademi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="e-stil.css">
+    <link rel="stylesheet" href="e-admin.css">
+</head>
+<body id="e-ana-govde">
+
+    <nav id="e-ust-gezinti-cubugu">
+        <div id="e-logo-alani">E-KURS (ADMIN)</div>
+        <ul id="e-liste-menusu">
+            <li><a href="anasayfa.html"><i class="fa-solid fa-house"></i> Anasayfa</a></li>
+            <li><a href="kurslar.html"><i class="fa-solid fa-book"></i> Kurslarımız</a></li>
+            <li><a href="admin.html"><i class="fa-solid fa-user-gear"></i> Admin Paneli</a></li>
+        </ul>
+    </nav>
+
+    <div class="e-admin-konteyner">
+        <h2 class="e-admin-baslik"><i class="fa-solid fa-plus"></i> Yeni Kurs Ekle</h2>
+        <form id="e-kurs-ekle-form">
+            <div class="e-form-satir">
+                <input type="text" id="kurs_adi" placeholder="Kurs Adı (Örn: Node.js Eğitimi)" required>
+                <input type="number" id="fiyat" placeholder="Kurs Fiyatı (TL)" required>
+                <button type="submit" class="e-admin-buton">Kursu Ekle</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="e-admin-konteyner">
+        <h2 class="e-admin-baslik"><i class="fa-solid fa-list"></i> Mevcut Kurslar ve İşlemler</h2>
+        <table id="e-kurslar-tablosu">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Kurs Adı</th>
+                    <th>Fiyat</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="e-admin-konteyner">
+        <h2 class="e-admin-baslik"><i class="fa-solid fa-user-group"></i> Sistemde Kayıt Olan Tüm Kullanıcılar</h2>
+        <table id="e-kullanicilar-tablosu">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ad Soyad</th>
+                    <th>E-Posta</th>
+                    <th>Rolü</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="e-admin-konteyner">
+        <h2 class="e-admin-baslik"><i class="fa-solid fa-users"></i> Kurs Başvuruları (İlişkili Veriler - JOIN)</h2>
+        <table id="e-kayitlar-tablosu">
+            <thead>
+                <tr>
+                    <th>Öğrenci Ad Soyad</th>
+                    <th>Kaydolduğu Kurs</th>
+                    <th>Kurs Ücreti</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            kurslariListele();
+            kullanicilariListele();
+            kayitlariListele();
+        });
+
+        // 1. Kursları Listeleme
+        function kurslariListele() {
+            fetch('/api/21040001/kurslar')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.querySelector("#e-kurslar-tablosu tbody");
+                    tbody.innerHTML = "";
+                    data.forEach(kurs => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${kurs.id}</td>
+                                <td>${kurs.e_kurs_adi}</td>
+                                <td>${kurs.e_fiyat} TL</td>
+                                <td>
+                                    <button class="e-admin-buton e-sil-buton" onclick="kursSil(${kurs.id})">
+                                        <i class="fa-solid fa-trash"></i> Sil
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                });
+        }
+
+        // 2. Kurs Ekleme (POST)
+        document.getElementById("e-kurs-ekle-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const kurs_adi = document.getElementById("kurs_adi").value;
+            const fiyat = document.getElementById("fiyat").value;
+
+            fetch('/api/21040001/kurslar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ kurs_adi, fiyat })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.basarili) {
+                    alert("Yeni kurs başarıyla eklendi!");
+                    document.getElementById("e-kurs-ekle-form").reset();
+                    kurslariListele(); // Tabloyu yenile
+                }
+            });
+        });
+
+        // 3. Kurs Silme (DELETE)
+        function kursSil(id) {
+            if(confirm("Bu kursu silmek istediğinize emin misiniz?")) {
+                fetch(`/api/21040001/kurslar/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.basarili) {
+                        alert("Kurs başarıyla silindi!");
+                        kurslariListele(); // Tabloyu yenile
+                    }
+                });
+            }
+        }
+
+        // 4. Kayıtlı Üyeleri Listeleme
+        function kullanicilariListele() {
+            fetch('/api/21040001/kullanicilar')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.querySelector("#e-kullanicilar-tablosu tbody");
+                    tbody.innerHTML = "";
+                    data.forEach(user => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${user.id}</td>
+                                <td>${user.e_ad_soyad}</td>
+                                <td>${user.e_eposta}</td>
+                                <td>${user.e_rol}</td>
+                                <td>
+                                    <button class="e-admin-buton e-sil-buton" onclick="kullaniciSil(${user.id})">
+                                        <i class="fa-solid fa-user-slash"></i> Sil
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                });
+        }
+
+        // 4.5 Kullanıcı Silme Fonksiyonu
+        function kullaniciSil(id) {
+            if(confirm("Bu kullanıcıyı sistemden silmek istediğinize emin misiniz?")) {
+                fetch(`/api/21040001/kullanicilar/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.basarili) {
+                        alert("Kullanıcı başarıyla silindi!");
+                        kullanicilariListele(); // Tabloyu yenile
+                        kayitlariListele(); // JOIN tablosunu da yenile
+                    }
+                });
+            }
+        }
+
+        // 5. JOIN Listeleme
+        function kayitlariListele() {
+            fetch('/api/21040001/admin/kayitlar')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.querySelector("#e-kayitlar-tablosu tbody");
+                    tbody.innerHTML = "";
+                    if(data.length === 0) {
+                        tbody.innerHTML = "<tr><td colspan='3' style='text-align:center; color:gray;'>Henüz kurs başvurusu (JOIN verisi) bulunmuyor.</td></tr>";
+                        return;
+                    }
+                    data.forEach(kayit => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${kayit.e_ad_soyad}</td>
+                                <td>${kayit.e_kurs_adi}</td>
+                                <td>${kayit.e_fiyat} TL</td>
+                            </tr>
+                        `;
+                    });
+                });
+        }
+    </script>
+</body>
+</html>

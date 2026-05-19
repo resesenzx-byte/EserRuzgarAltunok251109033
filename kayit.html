@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Kurs | Kayıt Ol</title>
+    <link rel="stylesheet" href="e-stil.css">
+</head>
+<body id="e-ana-govde">
+    <div id="e-giris-cerceve">
+        <h2 class="e-baslik">Yeni Hesap Oluştur</h2>
+        <form action="/api/21040001/kayit" method="POST">
+            <div class="e-form-grup">
+                <label>Ad Soyad:</label>
+                <input type="text" name="ad" required>
+            </div>
+            <div class="e-form-grup">
+                <label>E-Posta:</label>
+                <input type="email" name="eposta" required>
+            </div>
+            <div class="e-form-grup">
+                <label>Şifre:</label>
+                <input type="password" name="sifre" required>
+            </div>
+            <button type="submit" id="e-giris-buton">Kayıt Ol</button>
+        </form>
+    </div>
+</body>
+</html>

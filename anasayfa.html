@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Kurs Akademi | Geleceği Kodla</title>
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="e-stil.css">
+</head>
+<body id="e-ana-govde">
+
+   
+    <nav id="e-ust-gezinti-cubugu">
+        <div id="e-logo-alani">E-KURS</div>
+        <ul id="e-liste-menusu">
+            <li><a href="anasayfa.html"><i class="fa-solid fa-house"></i> Anasayfa</a></li>
+            <li><a href="kurslar.html"><i class="fa-solid fa-book"></i> Kurslarımız</a></li>
+            <li><a href="icerik.html"><i class="fa-solid fa-list"></i> İçerikler</a></li>
+            <li id="e-nav-auth-li"><a href="giris.html"><i class="fa-solid fa-user"></i> Giriş / Kayıt</a></li>
+        </ul>
+    </nav>
+    <script>
+        fetch('/api/session-durum')
+            .then(r => r.json())
+            .then(data => {
+                const authLi = document.getElementById('e-nav-auth-li');
+                if (data.girisYapildi) {
+                    authLi.innerHTML = `
+                        <span style="color:#d9b3ff;font-weight:bold;margin-right:12px;">
+                            <i class="fa-solid fa-circle-user"></i> Hesabım
+                        </span>
+                        <a href="#" id="e-cikis-btn" style="color:#ff9999;">
+                            <i class="fa-solid fa-right-from-bracket"></i> Çıkış
+                        </a>`;
+                    document.getElementById('e-cikis-btn').addEventListener('click', e => {
+                        e.preventDefault();
+                        fetch('/api/cikis', { method: 'POST' })
+                            .then(() => window.location.reload());
+                    });
+                }
+            });
+    </script>
+
+   
+    <header id="e-kapak-alani">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Kurs Kapak" id="e-ana-gorsel">
+        
+        <div id="e-karsilama-metni">
+            <h1 id="e-ana-baslik">Yazılım Dünyasına İlk Adımını At!</h1>
+            <p id="e-alt-aciklama">Türkiye'nin en kapsamlı online kurs platformuna hoş geldin. Aradığın her şey burada.</p>
+            <a href="kurslar.html" id="e-aksiyon-butonu">Hemen Başla</a>
+        </div>
+    </header>
+
+    <!-- Tanıtım Alanı -->
+    <main id="e-icerik-alani">
+        <h2 class="e-ortali-baslik">Neden Bizi Seçmelisiniz?</h2>
+        <div id="e-ozellikler-kutusu">
+            <div class="e-tekil-kart">
+                <i class="fa-solid fa-certificate fa-3x"></i>
+                <h3>Sertifikalı Eğitim</h3>
+            </div>
+            <div class="e-tekil-kart">
+                <i class="fa-solid fa-clock fa-3x"></i>
+                <h3>Ömür Boyu Erişim</h3>
+            </div>
+            <div class="e-tekil-kart">
+                <i class="fa-solid fa-headset fa-3x"></i>
+                <h3>7/24 Destek</h3>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

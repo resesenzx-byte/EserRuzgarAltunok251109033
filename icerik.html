@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>İçerikler | E-Kurs Akademi</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="e-stil.css" />
+    <link rel="stylesheet" href="e-icerik.css" />
+  </head>
+  <body id="e-ana-govde">
+    <nav id="e-ust-gezinti-cubugu">
+      <div id="e-logo-alani">E-KURS</div>
+      <ul id="e-liste-menusu">
+        <li>
+          <a href="anasayfa.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+        </li>
+        <li>
+          <a href="kurslar.html"
+            ><i class="fa-solid fa-book"></i> Kurslarımız</a
+          >
+        </li>
+        <li>
+          <a href="icerik.html"><i class="fa-solid fa-list"></i> İçerikler</a>
+        </li>
+        <li id="e-nav-auth-li">
+          <a href="giris.html"
+            ><i class="fa-solid fa-user"></i> Giriş / Kayıt</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <script>
+      fetch("/api/session-durum")
+        .then((r) => r.json())
+        .then((data) => {
+          const authLi = document.getElementById("e-nav-auth-li");
+          if (data.girisYapildi) {
+            authLi.innerHTML =
+              '<span style="color:#d9b3ff;font-weight:bold;margin-right:12px;"><i class="fa-solid fa-circle-user"></i> Hesabım</span><a href="#" id="e-cikis-btn" style="color:#ff9999;"><i class="fa-solid fa-right-from-bracket"></i> Çıkış</a>';
+            document
+              .getElementById("e-cikis-btn")
+              .addEventListener("click", (e) => {
+                e.preventDefault();
+                fetch("/api/cikis", { method: "POST" }).then(() =>
+                  window.location.reload(),
+                );
+              });
+          }
+        });
+    </script>
+
+    <!-- Kurs fiyat tablosu -->
+    <section id="e-tablo-bolumu">
+      <h2 class="e-ortali-baslik">
+        <i class="fa-solid fa-table"></i> Kurs Fiyat Listesi
+      </h2>
+      <p class="e-tablo-aciklama">
+        Tüm kurslarımızın güncel fiyat ve içerik bilgileri aşağıda
+        listelenmiştir.
+      </p>
+
+      <div id="e-tablo-sarmalayici">
+        <table id="e-fiyat-tablosu">
+          <thead>
+            <tr>
+              <th><i class="fa-solid fa-hashtag"></i> #</th>
+              <th><i class="fa-solid fa-graduation-cap"></i> Kurs Adı</th>
+              <th><i class="fa-solid fa-layer-group"></i> Seviye</th>
+              <th><i class="fa-solid fa-clock"></i> Süre</th>
+              <th><i class="fa-solid fa-video"></i> Ders Sayısı</th>
+              <th><i class="fa-solid fa-tag"></i> Fiyat</th>
+              <th><i class="fa-solid fa-certificate"></i> Sertifika</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>
+                <i class="fa-brands fa-html5" style="color: #e34c26"></i> HTML
+                &amp; CSS Temelleri
+              </td>
+              <td>
+                <span class="e-seviye-rozeti e-baslangic">Başlangıç</span>
+              </td>
+              <td>12 Saat</td>
+              <td>48 Ders</td>
+              <td class="e-fiyat-metni">₺299</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>
+                <i class="fa-brands fa-js" style="color: #f0db4f"></i>
+                JavaScript Başlangıç
+              </td>
+              <td>
+                <span class="e-seviye-rozeti e-baslangic">Başlangıç</span>
+              </td>
+              <td>18 Saat</td>
+              <td>72 Ders</td>
+              <td class="e-fiyat-metni">₺399</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>
+                <i class="fa-brands fa-python" style="color: #306998"></i>
+                Python Programlama
+              </td>
+              <td><span class="e-seviye-rozeti e-orta">Orta</span></td>
+              <td>24 Saat</td>
+              <td>96 Ders</td>
+              <td class="e-fiyat-metni">₺449</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>
+                <i class="fa-solid fa-database" style="color: #336791"></i> SQL
+                &amp; Veritabanı
+              </td>
+              <td><span class="e-seviye-rozeti e-orta">Orta</span></td>
+              <td>15 Saat</td>
+              <td>60 Ders</td>
+              <td class="e-fiyat-metni">₺349</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>
+                <i class="fa-brands fa-node-js" style="color: #68a063"></i>
+                Node.js &amp; Express
+              </td>
+              <td><span class="e-seviye-rozeti e-ileri">İleri</span></td>
+              <td>30 Saat</td>
+              <td>120 Ders</td>
+              <td class="e-fiyat-metni">₺599</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>
+                <i class="fa-brands fa-react" style="color: #61dafb"></i>
+                React.js Geliştirme
+              </td>
+              <td><span class="e-seviye-rozeti e-ileri">İleri</span></td>
+              <td>35 Saat</td>
+              <td>140 Ders</td>
+              <td class="e-fiyat-metni">₺649</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>
+                <i class="fa-solid fa-mobile-alt" style="color: #800080"></i>
+                Mobil Uygulama (Flutter)
+              </td>
+              <td><span class="e-seviye-rozeti e-ileri">İleri</span></td>
+              <td>40 Saat</td>
+              <td>160 Ders</td>
+              <td class="e-fiyat-metni">₺749</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>
+                <i class="fa-solid fa-shield-alt" style="color: #e74c3c"></i>
+                Siber Güvenlik Temelleri
+              </td>
+              <td><span class="e-seviye-rozeti e-orta">Orta</span></td>
+              <td>20 Saat</td>
+              <td>80 Ders</td>
+              <td class="e-fiyat-metni">₺499</td>
+              <td><i class="fa-solid fa-check e-evet-ikon"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- YouTube videosu ve Google Harita yan yana -->
+    <section id="e-medya-bolumu">
+      <h2 class="e-ortali-baslik">
+        <i class="fa-solid fa-photo-film"></i> Tanıtım &amp; Konum
+      </h2>
+
+      <div id="e-medya-cerceve">
+        <div class="e-medya-kutu">
+          <h3 class="e-medya-baslik">
+            <i class="fa-brands fa-youtube" style="color: #e74c3c"></i>
+            Platformumuzu Tanıyın
+          </h3>
+          <div class="e-iframe-sarmalayici">
+            <iframe
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="E-Kurs Akademi Tanıtım Videosu"
+              frameborder="0"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+              "
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <p class="e-medya-aciklama">:D</p>
+        </div>
+
+        <div class="e-medya-kutu">
+          <h3 class="e-medya-baslik">
+            <i class="fa-solid fa-location-dot" style="color: #e74c3c"></i>
+            Ofisimizi Ziyaret Edin
+          </h3>
+          <div class="e-iframe-sarmalayici">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.2754769876396!2d28.97857931541863!3d41.01384097929855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab9e7a7777c43%3A0x4c76cf3dcc8b330b!2sGrand%20Bazaar!5e0!3m2!1sen!2str!4v1620000000000!5m2!1sen!2str"
+              title="E-Kurs Akademi Konum"
+              frameborder="0"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+            >
+            </iframe>
+          </div>
+          <p class="e-medya-aciklama">
+            <i class="fa-solid fa-map-pin"></i> Kapalıçarşı, Beyazıt, İstanbul
+            &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> +90 212 000 00 00
+            &nbsp;|&nbsp;
+            <i class="fa-solid fa-envelope"></i> iletisim@ekurs.com
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim formu - radio ve select içeriyor -->
+    <section id="e-iletisim-bolumu">
+      <h2 class="e-ortali-baslik">
+        <i class="fa-solid fa-paper-plane"></i> Bize Mesaj Gönderin
+      </h2>
+      <p class="e-tablo-aciklama">
+        Sorularınızı, önerilerinizi ve taleplerinizi aşağıdaki form aracılığıyla
+        iletebilirsiniz.
+      </p>
+
+      <div id="e-iletisim-cerceve">
+        <form action="/api/iletisim" method="POST" id="e-iletisim-formu">
+          <div class="e-form-satir">
+            <div class="e-form-grup">
+              <label for="e-iletisim-ad"
+                ><i class="fa-solid fa-user"></i> Ad Soyad:</label
+              >
+              <input
+                type="text"
+                id="e-iletisim-ad"
+                name="ad_soyad"
+                placeholder="Adınızı ve soyadınızı giriniz"
+                required
+              />
+            </div>
+            <div class="e-form-grup">
+              <label for="e-iletisim-eposta"
+                ><i class="fa-solid fa-envelope"></i> E-Posta:</label
+              >
+              <input
+                type="email"
+                id="e-iletisim-eposta"
+                name="eposta"
+                placeholder="E-posta adresinizi giriniz"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="e-form-grup">
+            <label for="e-konu-secim"
+              ><i class="fa-solid fa-list-check"></i> Mesaj Konusu:</label
+            >
+            <select id="e-konu-secim" name="konu" required>
+              <option value="" disabled selected>-- Konu Seçiniz --</option>
+              <option value="kurs-bilgi">Kurs Hakkında Bilgi</option>
+              <option value="teknik-destek">Teknik Destek</option>
+              <option value="sertifika">Sertifika İşlemleri</option>
+              <option value="odeme">Ödeme ve Faturalama</option>
+              <option value="isbirligi">İş Birliği Talebi</option>
+              <option value="diger">Diğer</option>
+            </select>
+          </div>
+
+          <div class="e-form-grup">
+            <label
+              ><i class="fa-solid fa-headset"></i> Size Nasıl Geri
+              Dönelim?</label
+            >
+            <div id="e-radio-alani">
+              <label class="e-radio-etiket">
+                <input
+                  type="radio"
+                  name="iletisim_tercihi"
+                  value="eposta"
+                  checked
+                />
+                <i class="fa-solid fa-envelope"></i> E-Posta ile
+              </label>
+              <label class="e-radio-etiket">
+                <input type="radio" name="iletisim_tercihi" value="telefon" />
+                <i class="fa-solid fa-phone"></i> Telefon ile
+              </label>
+              <label class="e-radio-etiket">
+                <input type="radio" name="iletisim_tercihi" value="whatsapp" />
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp ile
+              </label>
+            </div>
+          </div>
+
+          <div class="e-form-grup">
+            <label for="e-mesaj-kutusu"
+              ><i class="fa-solid fa-message"></i> Mesajınız:</label
+            >
+            <textarea
+              id="e-mesaj-kutusu"
+              name="mesaj"
+              rows="5"
+              placeholder="Mesajınızı buraya yazınız..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" id="e-gonder-buton">
+            <i class="fa-solid fa-paper-plane"></i> Mesajı Gönder
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="e-alt-bilgi">
+      <div id="e-alt-icerik">
+        <div class="e-alt-sutun">
+          <h4><i class="fa-solid fa-graduation-cap"></i> E-KURS Akademi</h4>
+          <p>Türkiye'nin en kapsamlı online yazılım eğitim platformu.</p>
+        </div>
+        <div class="e-alt-sutun">
+          <h4>Hızlı Bağlantılar</h4>
+          <ul class="e-alt-liste">
+            <li>
+              <a href="anasayfa.html"
+                ><i class="fa-solid fa-chevron-right"></i> Anasayfa</a
+              >
+            </li>
+            <li>
+              <a href="kurslar.html"
+                ><i class="fa-solid fa-chevron-right"></i> Kurslarımız</a
+              >
+            </li>
+            <li>
+              <a href="icerik.html"
+                ><i class="fa-solid fa-chevron-right"></i> İçerikler</a
+              >
+            </li>
+            <li>
+              <a href="giris.html"
+                ><i class="fa-solid fa-chevron-right"></i> Giriş / Kayıt</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="e-alt-sutun">
+          <h4>İletişim</h4>
+          <p><i class="fa-solid fa-location-dot"></i> İstanbul, Türkiye</p>
+          <p><i class="fa-solid fa-phone"></i> +90 212 000 00 00</p>
+          <p><i class="fa-solid fa-envelope"></i> iletisim@ekurs.com</p>
+          <p><i class="fa-brands fa-instagram"></i> @ekursaakademi</p>
+        </div>
+      </div>
+      <div id="e-alt-telif">
+        <p>Patates sirketi butun haklari benimdir.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurslarımız | E-Kurs Akademi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="e-stil.css">
+</head>
+
+<body id="e-ana-govde">
+
+    
+    <nav id="e-ust-gezinti-cubugu">
+        <div id="e-logo-alani">E-KURS</div>
+        <ul id="e-liste-menusu">
+            <li><a href="anasayfa.html"><i class="fa-solid fa-house"></i> Anasayfa</a></li>
+            <li><a href="kurslar.html"><i class="fa-solid fa-book"></i> Kurslarımız</a></li>
+            <li><a href="icerik.html"><i class="fa-solid fa-list"></i> İçerikler</a></li>
+            <li id="e-nav-auth-li"><a href="giris.html"><i class="fa-solid fa-user"></i> Giriş / Kayıt</a></li>
+        </ul>
+    </nav>
+    <script>
+        fetch('/api/session-durum')
+            .then(r => r.json())
+            .then(data => {
+                const authLi = document.getElementById('e-nav-auth-li');
+                if (data.girisYapildi) {
+                    authLi.innerHTML = '<span style="color:#d9b3ff;font-weight:bold;margin-right:12px;"><i class="fa-solid fa-circle-user"></i> Hesabım</span><a href="#" id="e-cikis-btn" style="color:#ff9999;"><i class="fa-solid fa-right-from-bracket"></i> Çıkış</a>';
+                    document.getElementById('e-cikis-btn').addEventListener('click', e => {
+                        e.preventDefault();
+                        fetch('/api/cikis', { method: 'POST' }).then(() => window.location.reload());
+                    });
+                }
+            });
+    </script>
+
+    
+    <header id="e-kurs-baslik-alani">
+        <h1 class="e-ortali-baslik">Tüm Kurslarımız</h1>
+        <p class="e-alt-aciklama">Seviyene uygun kursu seç ve öğrenmeye başla</p>
+    </header>
+
+    <!-- Kurs listeleri -->
+    <main id="e-kurslar-alani">
+
+        <div class="e-kurs-kart">
+            <i class="fa-brands fa-html5 fa-3x"></i>
+            <h3>HTML & CSS Temelleri</h3>
+            <p>Sıfırdan web tasarım öğren.</p>
+            <a href="#" class="e-kurs-buton">Kursa Git</a>
+        </div>
+
+        <div class="e-kurs-kart">
+            <i class="fa-brands fa-js fa-3x"></i>
+            <h3>JavaScript Başlangıç</h3>
+            <p>Web sitelerini interaktif hale getir.</p>
+            <a href="#" class="e-kurs-buton">Kursa Git</a>
+        </div>
+
+        <div class="e-kurs-kart">
+            <i class="fa-brands fa-python fa-3x"></i>
+            <h3>Python Programlama</h3>
+            <p>Temel algoritma ve backend giriş.</p>
+            <a href="#" class="e-kurs-buton">Kursa Git</a>
+        </div>
+
+        <div class="e-kurs-kart">
+            <i class="fa-solid fa-database fa-3x"></i>
+            <h3>SQL & Veritabanı</h3>
+            <p>Veri yönetimi ve sorgulama mantığı.</p>
+            <a href="#" class="e-kurs-buton">Kursa Git</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
